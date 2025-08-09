@@ -1,0 +1,14 @@
+Component,Technology/Specification,Key Benefits
+UI Framework,Jetpack Compose with Material 3,"Modern declarative UI, Material You theming"
+Architecture Pattern,MVI (Model-View-Intent),"Unidirectional data flow, predictable state"
+Dependency Injection,Hilt (Dagger),"Compile-time DI, reduced boilerplate"
+Database,Room SQLite with Relations,"Type-safe queries, automatic migrations"
+OCR Technology,ML Kit Text Recognition v2,"On-device processing, multi-language support"
+State Management,StateFlow + Immutable State,"Reactive updates, easy testing"
+Navigation,Compose Navigation,"Type-safe navigation, state preservation"
+Testing Framework,JUnit 5 + MockK + Espresso,"Comprehensive coverage, mocking support"
+Build System,Gradle Kotlin DSL,Type-safe build configuration
+Minimum SDK,API 24 (Android 7.0),Wide device compatibility
+Target Devices,Mid-range Android devices,Optimal performance on common hardware
+Languages,Kotlin 100%,"Null safety, coroutines, modern features"
+Performance Target,"60 fps, <2s processing","Smooth UX, responsive interactions"

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSplit - Bill Splitting Made Easy</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation Header -->
+        <header class="app-header">
+            <button id="back-btn" class="btn-icon hidden" onclick="goBack()">
+                <span class="material-icons-round">arrow_back</span>
+            </button>
+            <h1 id="header-title">SmartSplit</h1>
+            <div class="header-actions">
+                <button id="save-btn" class="btn-icon hidden" onclick="saveCurrentScreen()">
+                    <span class="material-icons-round">check</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="app-main">
+            <!-- Bills List Screen -->
+            <div id="bills-list" class="screen active">
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <span class="material-icons-round">receipt_long</span>
+                    </div>
+                    <h2>No Bills Yet</h2>
+                    <p>Start by creating your first bill to split expenses with friends</p>
+                    <button class="btn btn--primary btn--lg" onclick="showScreen('add-bill')">
+                        <span class="material-icons-round">add</span>
+                        Add New Bill
+                    </button>
+                </div>
+                <div id="bills-container" class="bills-grid hidden"></div>
+                <button id="floating-add-btn" class="fab hidden" onclick="showScreen('add-bill')">
+                    <span class="material-icons-round">add</span>
+                </button>
+            </div>
+
+            <!-- Add Bill Screen -->
+            <div id="add-bill" class="screen">
+                <div class="form-container">
+                    <div class="screen-header">
+                        <h2>Create New Bill</h2>
+                        <p>Enter the basic details for your bill</p>
+                    </div>
+                    <form id="bill-form">
+                        <div class="form-group">
+                            <label class="form-label" for="bill-name">Bill Name</label>
+                            <input type="text" id="bill-name" class="form-control" placeholder="e.g., Dinner at Restaurant" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="bill-date">Date</label>
+                            <input type="date" id="bill-date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="bill-location">Location (Optional)</label>
+                            <input type="text" id="bill-location" class="form-control" placeholder="e.g., Indian Spice Restaurant">
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">Continue to Add Items</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Add Items Screen -->
+            <div id="add-items" class="screen">
+                <div class="form-container">
+                    <div class="screen-header">
+                        <h2>Add Items</h2>
+                        <p>Add all the items from your bill</p>
+                    </div>
+                    <form id="item-form">
+                        <div class="form-group">
+                            <label class="form-label" for="item-description">Description</label>
+                            <input type="text" id="item-description" class="form-control" placeholder="e.g., Chicken Biryani" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="item-price">Price (₹)</label>
+                                <input type="number" id="item-price" class="form-control" step="0.01" min="0" placeholder="0.00" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="item-quantity">Quantity</label>
+                                <input type="number" id="item-quantity" class="form-control" min="1" value="1" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">
+                            <span class="material-icons-round">add</span>
+                            Add Item
+                        </button>
+                    </form>
+                    
+                    <div id="items-list" class="items-list"></div>
+                    
+                    <div class="screen-actions">
+                        <button class="btn btn--secondary" onclick="showScreen('add-bill')">
+                            <span class="material-icons-round">arrow_back</span>
+                            Back
+                        </button>
+                        <button id="continue-to-people" class="btn btn--primary" onclick="showScreen('manage-people')" disabled>
+                            Continue
+                            <span class="material-icons-round">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage People Screen -->
+            <div id="manage-people" class="screen">
+                <div class="form-container">
+                    <div class="screen-header">
+                        <h2>Add People</h2>
+                        <p>Who's sharing this bill?</p>
+                    </div>
+                    <form id="person-form">
+                        <div class="form-group">
+                            <label class="form-label" for="person-name">Name</label>
+                            <input type="text" id="person-name" class="form-control" placeholder="Enter person's name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Avatar Color</label>
+                            <div id="color-picker" class="color-picker"></div>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">
+                            <span class="material-icons-round">person_add</span>
+                            Add Person
+                        </button>
+                    </form>
+                    
+                    <div id="people-list" class="people-list"></div>
+                    
+                    <div class="screen-actions">
+                        <button class="btn btn--secondary" onclick="showScreen('add-items')">
+                            <span class="material-icons-round">arrow_back</span>
+                            Back
+                        </button>
+                        <button id="continue-to-assign" class="btn btn--primary" onclick="showScreen('assign-items')" disabled>
+                            Continue
+                            <span class="material-icons-round">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assign Items Screen -->
+            <div id="assign-items" class="screen">
+                <div class="form-container">
+                    <div class="screen-header">
+                        <h2>Assign Items</h2>
+                        <p>Select who consumed each item</p>
+                    </div>
+                    <div id="assignment-list" class="assignment-list"></div>
+                    
+                    <div class="screen-actions">
+                        <button class="btn btn--secondary" onclick="showScreen('manage-people')">
+                            <span class="material-icons-round">arrow_back</span>
+                            Back
+                        </button>
+                        <button id="continue-to-tax" class="btn btn--primary" onclick="showScreen('tax-discount')" disabled>
+                            Continue
+                            <span class="material-icons-round">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tax & Discount Screen -->
+            <div id="tax-discount" class="screen">
+                <div class="form-container">
+                    <div class="screen-header">
+                        <h2>Tax & Discount</h2>
+                        <p>Add any additional charges or discounts</p>
+                    </div>
+                    
+                    <div class="card tax-discount-card">
+                        <div class="card__body">
+                            <div class="section-header">
+                                <span class="material-icons-round">receipt</span>
+                                <h3>Tax</h3>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Type</label>
+                                    <select id="tax-type" class="form-control">
+                                        <option value="percentage">Percentage (%)</option>
+                                        <option value="amount">Fixed Amount (₹)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Value</label>
+                                    <input type="number" id="tax-value" class="form-control" step="0.01" min="0" value="0" placeholder="0">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Allocation Method</label>
+                                <select id="tax-allocation" class="form-control">
+                                    <option value="proportional">Proportional (by item cost)</option>
+                                    <option value="equal">Equal Split</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card tax-discount-card">
+                        <div class="card__body">
+                            <div class="section-header">
+                                <span class="material-icons-round">local_offer</span>
+                                <h3>Discount</h3>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Type</label>
+                                    <select id="discount-type" class="form-control">
+                                        <option value="percentage">Percentage (%)</option>
+                                        <option value="amount">Fixed Amount (₹)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Value</label>
+                                    <input type="number" id="discount-value" class="form-control" step="0.01" min="0" value="0" placeholder="0">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Allocation Method</label>
+                                <select id="discount-allocation" class="form-control">
+                                    <option value="proportional">Proportional (by item cost)</option>
+                                    <option value="equal">Equal Split</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="screen-actions">
+                        <button class="btn btn--secondary" onclick="showScreen('assign-items')">
+                            <span class="material-icons-round">arrow_back</span>
+                            Back
+                        </button>
+                        <button class="btn btn--primary" onclick="calculateAndShowSummary()">
+                            <span class="material-icons-round">calculate</span>
+                            Calculate Split
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Screen -->
+            <div id="summary" class="screen">
+                <div class="form-container">
+                    <div class="screen-header">
+                        <h2>Bill Summary</h2>
+                        <p>Here's how the bill splits up</p>
+                    </div>
+                    
+                    <div class="summary-overview card">
+                        <div class="card__body">
+                            <div class="section-header">
+                                <span class="material-icons-round">account_balance_wallet</span>
+                                <h3>Total Breakdown</h3>
+                            </div>
+                            <div class="summary-totals">
+                                <div class="total-item">
+                                    <span>Subtotal:</span>
+                                    <span id="summary-subtotal">₹0.00</span>
+                                </div>
+                                <div class="total-item">
+                                    <span>Tax:</span>
+                                    <span id="summary-tax">₹0.00</span>
+                                </div>
+                                <div class="total-item">
+                                    <span>Discount:</span>
+                                    <span id="summary-discount">-₹0.00</span>
+                                </div>
+                                <div class="total-item total-final">
+                                    <span>Total:</span>
+                                    <span id="summary-total">₹0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="person-breakdown">
+                        <h3>
+                            <span class="material-icons-round">people</span>
+                            Per Person Breakdown
+                        </h3>
+                        <div id="person-summary" class="person-summary-list"></div>
+                    </div>
+                    
+                    <div class="screen-actions">
+                        <button class="btn btn--secondary" onclick="showScreen('tax-discount')">
+                            <span class="material-icons-round">arrow_back</span>
+                            Back
+                        </button>
+                        <button class="btn btn--primary" onclick="exportSummary()">
+                            <span class="material-icons-round">share</span>
+                            Export Summary
+                        </button>
+                        <button class="btn btn--outline" onclick="startNewBill()">
+                            <span class="material-icons-round">add</span>
+                            New Bill
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Modal for Export -->
+        <div id="export-modal" class="modal hidden">
+            <div class="modal-backdrop" onclick="closeModal('export-modal')"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>
+                        <span class="material-icons-round">share</span>
+                        Export Summary
+                    </h3>
+                    <button class="btn-icon" onclick="closeModal('export-modal')">
+                        <span class="material-icons-round">close</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <textarea id="export-text" class="form-control" rows="15" readonly></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn--secondary" onclick="closeModal('export-modal')">Close</button>
+                    <button class="btn btn--primary" onclick="copyToClipboard()">
+                        <span class="material-icons-round">content_copy</span>
+                        Copy to Clipboard
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading indicator -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

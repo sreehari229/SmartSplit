@@ -1,0 +1,16 @@
+Feature,SmartSplit (Proposed),Splitwise,Splid,Tab
+OCR Receipt Scanning,✓ ML Kit OCR,✗ No OCR,✗ No OCR,✓ Photo upload
+Manual Bill Entry,✓ Manual Entry,✓ Manual Entry,✓ Manual Entry,✓ Manual Entry
+Multiple People Assignment,✓ Multi-select,✓ Multi-person,✓ Multi-person,✓ Multi-person
+Tax Calculation,✓ % or Amount,✓ Basic tax,✓ Basic tax,✓ Auto tax/tip
+Discount/Coupon Support,✓ % or Amount,✗ Limited,✓ Basic discount,✗ Limited
+Proportional Split,✓ Pro-rata,✓ Percentage,✓ Shares-based,✓ Proportional
+Equal Split,✓ Even split,✓ Even split,✓ Even split,✓ Even split
+Custom Rounding,✓ Custom rules,✗ No custom,✗ No custom,✗ No custom
+Offline Support,✓ Offline-first,✓ Sync required,✓ Works offline,✗ Online only
+Export Options,✓ PDF/CSV/WhatsApp,✓ PDF/Excel,✓ PDF/Excel,✗ Limited
+Real-time Sync,✗ Local only,✓ Cloud sync,✓ Optional sync,✓ Real-time
+Currency Support,✓ ₹ and $,✓ Multi-currency,✓ 150+ currencies,✗ USD only
+Bill History,✓ Room DB,✓ Full history,✓ Full history,✓ Basic history
+Payment Integration,✗ Not included,✓ Venmo/PayPal,✗ No integration,✓ Venmo
+Dark Theme,✓ Material 3,✓ Available,✓ Available,✓ Available
